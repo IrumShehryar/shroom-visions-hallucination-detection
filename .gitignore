@@ -4,6 +4,7 @@
 # except:
 !.gitignore
 !README.md
+!requirements.txt
 !src/
 !src/__init__.py
 !src/vision_llm.py

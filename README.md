@@ -55,7 +55,28 @@ This repo tracks only the live pipeline files that produce a submission — not 
 
 ## Setup
 
-Requires `anthropic`, `python-dotenv`, and `nltk` (with `averaged_perceptron_tagger_eng` and `punkt_tab` downloaded). Set `ANTHROPIC_API_KEY` in a `.env` file at the repo root. The organizers' dataset and images aren't included here — point `TEST_DATA_PATH` and `IMAGES_DIR` in `src/generate_test_predictions.py` at your local copy.
+Create a virtual environment and install the pipeline dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Download the NLTK tokenizer and tagger data used by span mapping:
+
+```powershell
+python -m nltk.downloader averaged_perceptron_tagger_eng punkt_tab
+```
+
+Set `ANTHROPIC_API_KEY` in a `.env` file at the repository root:
+
+```text
+ANTHROPIC_API_KEY=your_api_key_here
+```
+
+The organizers' dataset and images aren't included here. In `src/generate_test_predictions.py`, set `TEST_DATA_PATH` and `IMAGES_DIR` to your local copies.
 
 ## How to run
 
